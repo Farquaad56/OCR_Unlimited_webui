@@ -1,0 +1,25 @@
+[project]
+name = "ocr-scan"
+version = "0.1.0"
+description = "OCR local avec Unlimited-OCR — optimisé RTX 5090 (CUDA)"
+requires-python = ">=3.13"
+dependencies = [
+    "torchvision==0.25.0+cu128",
+    "transformers>=4.45.0",
+    "gradio>=4.40.0",
+    "accelerate>=1.0.0",
+    "Pillow>=10.0",
+    "numpy>=1.26",
+    "torch>=2.10.0",
+    "torchaudio>=2.11.0",
+]
+
+# No CLI entry point needed — run with `python app.py` or start.bat
+
+[[tool.uv.index]]
+name = "pytorch-cu128"
+url = "https://download.pytorch.org/whl/cu128"
+explicit = true
+
+[tool.uv.sources]
+torchvision = { index = "pytorch-cu128" }
